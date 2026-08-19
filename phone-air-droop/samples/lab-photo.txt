@@ -1,0 +1,3 @@
+DUMMY-IMAGE
+This file pretends to be a photo for UI size/name rehearsal.
+Not a real image. Not transmitted to any other device.

@@ -1,0 +1,8 @@
+Taha2Dev AirDropLab — sample note
+=================================
+
+This is a harmless local test file for the AirDrop *simulation*.
+
+It is never sent over AirDrop, BLE, AWDL, or the network.
+The lab only reads this file's name and size to display on the
+Incoming Transfer rehearsal screen.

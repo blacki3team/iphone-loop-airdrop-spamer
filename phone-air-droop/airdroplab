@@ -1,0 +1,33 @@
+#!/bin/sh
+# Taha2Dev AirDropLab launcher (POSIX ash / dash / bash)
+# Works in iSH. Local simulation only.
+
+set -e
+
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
+# Follow symlink so `airdroplab` in PATH still finds src/
+if command -v readlink >/dev/null 2>&1; then
+  TARGET=$0
+  n=0
+  while [ -L "$TARGET" ] && [ "$n" -lt 8 ]; do
+    LINK=$(readlink "$TARGET")
+    case "$LINK" in
+      /*) TARGET=$LINK ;;
+      *) TARGET=$(CDPATH= cd -- "$(dirname -- "$TARGET")" && pwd)/$LINK ;;
+    esac
+    n=$((n + 1))
+  done
+  ROOT=$(CDPATH= cd -- "$(dirname -- "$TARGET")" && pwd)
+fi
+
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "Taha2Dev AirDropLab"
+  echo "Python 3 is required. On iSH run:  apk add python3"
+  echo "Then:  $ROOT/install.sh"
+  exit 1
+fi
+
+export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
+export AIRDROPLAB_ROOT="$ROOT"
+exec python3 -m airdroplab "$@"

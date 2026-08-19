@@ -1,0 +1,38 @@
+#!/bin/sh
+# Taha2Dev WiFiLab launcher (iSH / Termux / Linux)
+# Local simulation only — no radio attacks.
+
+set -e
+
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
+if command -v readlink >/dev/null 2>&1; then
+  TARGET=$0
+  n=0
+  while [ -L "$TARGET" ] && [ "$n" -lt 8 ]; do
+    LINK=$(readlink "$TARGET")
+    case "$LINK" in
+      /*) TARGET=$LINK ;;
+      *) TARGET=$(CDPATH= cd -- "$(dirname -- "$TARGET")" && pwd)/$LINK ;;
+    esac
+    n=$((n + 1))
+  done
+  ROOT=$(CDPATH= cd -- "$(dirname -- "$TARGET")" && pwd)
+fi
+
+if command -v python3 >/dev/null 2>&1; then
+  PY=python3
+elif command -v python >/dev/null 2>&1; then
+  PY=python
+else
+  echo "Taha2Dev WiFiLab"
+  echo "Python 3 is required."
+  echo "  iSH:     apk add python3"
+  echo "  Termux:  pkg install python"
+  echo "  Windows: install Python 3 and use taha2dev.cmd"
+  exit 1
+fi
+
+export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
+export AIRDROPLAB_ROOT="$ROOT"
+exec "$PY" -m taha2dev "$@"
